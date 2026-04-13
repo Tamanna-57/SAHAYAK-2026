@@ -1,417 +1,405 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SAHAYAK — Your Accessibility Companion</title>
-  <meta name="description" content="SAHAYAK assists people with disabilities using personalized accessibility features and caregiver support.">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="app-container" id="app">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sahayak</title>
 
-  <!-- Progress Bar -->
-  <div class="progress-bar-container" id="progressBar" style="display:none;">
-    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
-    <div class="progress-dots" id="progressDots"></div>
-  </div>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- ======== SCREEN 1: SPLASH ======== -->
-  <section class="screen screen-splash active" id="screen-splash">
-    <div class="splash-illustration" id="splashIllustration">
-      <img src="assets/onboarding-visual.png" alt="Person using assistive technology" id="splashImg">
-    </div>
-
-    <div class="onboarding-dots" id="onboardingDots">
-      <div class="onboarding-dot active" data-slide="0" onclick="setOnboardingSlide(0)"></div>
-      <div class="onboarding-dot" data-slide="1" onclick="setOnboardingSlide(1)"></div>
-      <div class="onboarding-dot" data-slide="2" onclick="setOnboardingSlide(2)"></div>
-    </div>
-
-    <div class="splash-brand" id="splashBrand">
-      <span class="letter">S</span><span class="letter">A</span><span class="letter">H</span><span class="letter">A</span><span class="letter">Y</span><span class="letter">A</span><span class="letter">K</span>
-    </div>
-
-    <p class="splash-tagline">that listens, sees and moves with you</p>
-
-    <p class="splash-desc" id="splashDesc">Take a deep breath. This app helps you navigate the world more independently using assistive technology.</p>
-
-    <button class="btn-primary" onclick="navigateTo('screen-login')">Get Started</button>
-  </section>
-
-  <!-- ======== SCREEN 2: LOGIN ======== -->
-  <section class="screen slide-right" id="screen-login">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-splash')">
-        <svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <button class="btn-skip" onclick="navigateTo('screen-usertype')">Skip</button>
-    </div>
-    <h2 class="screen-title">Create Your<br>Account</h2>
-    <p class="screen-subtitle">Let's set up your profile for a personalized experience.</p>
-    <div class="form-group">
-      <label class="form-label" for="fullName">Full Name</label>
-      <input class="form-input" type="text" id="fullName" placeholder="Enter your full name" autocomplete="name">
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="emailPhone">Email or Phone</label>
-      <input class="form-input" type="text" id="emailPhone" placeholder="email@example.com or +91..." autocomplete="email">
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="password">Password</label>
-      <input class="form-input" type="password" id="password" placeholder="Create a strong password">
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="confirmPassword">Confirm Password</label>
-      <input class="form-input" type="password" id="confirmPassword" placeholder="Re-enter your password">
-    </div>
-    <button class="btn-primary" onclick="navigateTo('screen-usertype')">Create Account</button>
-    <div class="social-divider"><div class="line"></div><span class="text">or continue with</span><div class="line"></div></div>
-    <button class="btn-social">
-      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8.5h11.3C33.9 34.3 29.5 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.5 4.1 29.6 2 24 2 12.9 2 4 10.9 4 22s8.9 20 20 20c11 0 20-8 20-20 0-1-.1-2-.4-3z"/><path fill="#FF3D00" d="M6.3 14.7l7 5.1C15.2 15.7 19.2 13 24 13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.5 4.1 29.6 2 24 2 16 2 9.1 6.6 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.4-4.8l-6.2-5.2c-2 1.5-4.5 2.5-7.2 2.5-5.4 0-9.9-3.6-11.5-8.5l-7 5.4C8.5 39.4 15.7 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8.5h11.3c-.8 2.5-2.4 4.5-4.5 5.8l6.2 5.2C40.8 36 44 29.7 44 22c0-1-.1-2-.4-2z"/></svg>
-      Continue with Google
-    </button>
-    <div class="login-link">Already have an account? <a href="#" onclick="event.preventDefault()">Login</a></div>
-  </section>
-
-  <!-- ======== SCREEN 3: USER TYPE ======== -->
-  <section class="screen slide-right" id="screen-usertype">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-login')"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span></span>
-    </div>
-    <h2 class="screen-title">Who are you?</h2>
-    <p class="screen-subtitle">Help us understand how to best assist you.</p>
-    <div class="type-cards">
-      <div class="type-card" onclick="selectUserType(this, 'user')">
-        <div class="card-icon"><svg class="icon icon-xl" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M20 21v-2a4 4 0 00-4-4h-1M8 21v-6M4 21v-2a4 4 0 014-4h1" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="18" r="2" stroke="#6E9468" fill="none" stroke-width="1.5"/></svg></div>
-        <div class="card-content">
-          <div class="card-title">Person with Disability</div>
-          <div class="card-desc">I need accessibility assistance and personalized features</div>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+    <div class="app-shell" role="application" aria-label="Sahayak">
+      <header class="app-header">
+        <div class="app-header-inner">
+          <div class="app-brand" aria-label="Sahayak">Sahayak</div>
+          <div id="app-status" class="app-status" aria-live="polite"></div>
         </div>
-        <div class="card-check">✓</div>
-      </div>
-      <div class="type-card" onclick="selectUserType(this, 'caregiver')">
-        <div class="card-icon"><svg class="icon icon-xl" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="card-content">
-          <div class="card-title">Caregiver / Family</div>
-          <div class="card-desc">I support someone with a disability and want to stay connected</div>
-        </div>
-        <div class="card-check">✓</div>
-      </div>
-    </div>
-    <div style="margin-top:auto;padding-top:32px;"><button class="btn-primary" onclick="navigateTo('screen-disability')">Continue</button></div>
-  </section>
+      </header>
 
-  <!-- ======== SCREEN 4: DISABILITY SELECTION ======== -->
-  <section class="screen slide-right" id="screen-disability">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-usertype')"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span></span>
-    </div>
-    <h2 class="screen-title">Select the type of<br>assistance you need</h2>
-    <p class="screen-subtitle">Choose the option that best describes your needs.</p>
-    <div class="disability-cards">
-      <div class="disability-card" data-type="visual" onclick="selectDisability(this,'visual')">
-        <div class="card-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="#6E9468" fill="none" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="4" y1="4" x2="20" y2="20" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="card-content">
-          <div class="card-title">Visually Impaired</div>
-          <div class="card-desc">Voice navigation, scene description, text recognition</div>
-        </div>
-        <div class="card-check">✓</div>
-      </div>
-      <div class="disability-card" data-type="hearing" onclick="selectDisability(this,'hearing')">
-        <div class="card-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M9 18c-3-2-5-5-5-8a8 8 0 0116 0" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M14 14a3 3 0 01-3 3h-1l-1 3" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="2" y1="2" x2="6" y2="6" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="card-content">
-          <div class="card-title">Hearing Impaired</div>
-          <div class="card-desc">Live transcription, sound alerts, conversation summaries</div>
-        </div>
-        <div class="card-check">✓</div>
-      </div>
-      <div class="disability-card" data-type="motor" onclick="selectDisability(this,'motor')">
-        <div class="card-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M7 22l3-7h4l1-4-4-2-3-1" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="22" r="0" stroke="#6E9468"/></svg></div>
-        <div class="card-content">
-          <div class="card-title">Motor Impairment</div>
-          <div class="card-desc">Voice commands, predictive input, simplified interface</div>
-        </div>
-        <div class="card-check">✓</div>
-      </div>
-    </div>
-    <button class="btn-primary" onclick="goToPreferences()">Continue</button>
-  </section>
+      <main class="app-main">
+        <!-- 1) ONBOARDING -->
+        <section
+          id="screen-onboarding"
+          class="app-screen app-screen-landing is-active"
+          aria-label="Onboarding"
+        >
+          <div class="landing">
+            <div class="slider">
+              <div class="scroll-container">
+                <div class="slide">
+                  <img src="image/slide1.jpg" />
+                </div>
+                <div class="slide">
+                  <img src="image/slide2.jpg" />
+                </div>
+                <div class="slide">
+                  <img src="image/slide3.jpg" />
+                </div>
+              </div>
+            </div>
+            <div class="dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <h1 class="landing-title title" data-anim="title">SAHAYAK</h1>
+            <p class="landing-tagline subtitle" data-anim="tagline">that listens, sees and moves with you</p>
+            <p class="landing-desc description" data-anim="desc">
+              Voice commands, predictive actions, and simplified interfaces give you full control.
+            </p>
+            <button id="btn-get-started" class="app-button app-button-full landing-cta" type="button" data-anim="button">
+              Get Started
+            </button>
+          </div>
+        </section>
 
-  <!-- ======== SCREEN 5: PREFERENCES ======== -->
-  <section class="screen slide-right" id="screen-preferences">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-disability')"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="btn-skip" onclick="navigateTo('screen-caregiver')">Skip</button>
-    </div>
-    <h2 class="screen-title">Personalize Your<br>Experience</h2>
-    <p class="screen-subtitle">Set your preferences to customize the app for you.</p>
+        <!-- 2) LOGIN -->
+        <section id="screen-login" class="app-screen" aria-label="Login">
+          <div class="screen-head">
+            <h2 class="screen-title">Login</h2>
+            <p class="screen-subtitle">Continue to your workspace</p>
+          </div>
 
-    <!-- Visual prefs -->
-    <div class="pref-group" id="prefVisual">
-      <div class="preference-section">
-        <div class="preference-section-title"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span> Voice Guidance</div>
-        <div class="preference-chips">
-          <div class="preference-chip selected" onclick="toggleChip(this)">Always On</div>
-          <div class="preference-chip" onclick="toggleChip(this)">On Demand</div>
-          <div class="preference-chip" onclick="toggleChip(this)">Off</div>
-        </div>
-      </div>
-      <div class="preference-section">
-        <div class="preference-section-title"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span> Speech Speed</div>
-        <div class="preference-chips">
-          <div class="preference-chip" onclick="toggleChip(this)">Slow</div>
-          <div class="preference-chip selected" onclick="toggleChip(this)">Normal</div>
-          <div class="preference-chip" onclick="toggleChip(this)">Fast</div>
-        </div>
-      </div>
+          <div class="app-card">
+            <label class="app-label" for="login-email">Email</label>
+            <input id="login-email" class="app-input" type="email" autocomplete="email" placeholder="you@example.com" />
+
+            <label class="app-label" for="login-password">Password</label>
+            <input
+              id="login-password"
+              class="app-input"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+            />
+
+            <button id="btn-login" class="app-button app-button-full" type="button">Login</button>
+            <button id="btn-signup" class="app-button app-button-full app-button-secondary" type="button">Sign Up</button>
+            <p id="login-hint" class="app-hint">
+              If Firebase is not configured, Sahayak will run in demo mode.
+            </p>
+            <p id="login-error" class="app-error" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- 3) ROLE SELECTION -->
+        <section id="screen-role" class="app-screen" aria-label="Role selection">
+          <div class="screen-head">
+            <h2 class="screen-title">Choose role</h2>
+            <p class="screen-subtitle">Who is using Sahayak?</p>
+          </div>
+
+          <div class="grid grid-2">
+            <button class="app-card pick-card" type="button" data-pick-role="user">
+              <span class="app-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="3.5" />
+                  <path d="M5 20v-.8a5 5 0 0 1 10 0V20" />
+                </svg>
+              </span>
+              <span class="pick-title">User</span>
+              <span class="pick-sub">Personal assistance and tools.</span>
+            </button>
+
+            <button class="app-card pick-card" type="button" data-pick-role="caregiver">
+              <span class="app-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                  />
+                </svg>
+              </span>
+              <span class="pick-title">Caregiver</span>
+              <span class="pick-sub">Activity and alerts overview.</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 4) IMPAIRMENT SELECTION -->
+        <section id="screen-selection" class="app-screen" aria-label="Assistance type selection">
+          <div class="screen-head">
+            <h2 class="screen-title">Select your assistance type</h2>
+            <p class="screen-subtitle">Choose how Sahayak can support you</p>
+          </div>
+          <div class="impairment-page">
+            <button class="app-card impairment-card" type="button" data-select-disability="Visually Impaired">
+              <div class="icon" aria-hidden="true"></div>
+              <h3>Visually Impaired</h3>
+            </button>
+            <button class="app-card impairment-card" type="button" data-select-disability="Hearing Impaired">
+              <div class="icon" aria-hidden="true"></div>
+              <h3>Hearing Impaired</h3>
+            </button>
+            <button class="app-card impairment-card" type="button" data-select-disability="Motor Impairment">
+              <div class="icon" aria-hidden="true"></div>
+              <h3>Motor Impairment</h3>
+            </button>
+          </div>
+        </section>
+
+        <!-- 5) USER DASHBOARD -->
+        <section id="screen-user-home" class="app-screen" aria-label="User dashboard">
+          <div class="screen-head">
+            <h2 class="screen-title">Dashboard</h2>
+            <p id="user-home-subtitle" class="screen-subtitle"></p>
+          </div>
+
+          <button id="btn-emergency-sos" class="app-button app-button-full emergency-sos-legacy" type="button">
+            Emergency SOS
+          </button>
+
+          <div class="grid grid-2 user-dashboard-features quick-actions">
+            <button class="pick-card feature-card quick-card" type="button" data-feature-key="quick-1">
+              <span class="app-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                  <path d="M12 19v3" />
+                </svg>
+              </span>
+              <h4 class="pick-title" data-feature-label="quick-1">Voice Navigation</h4>
+              <p class="pick-sub">Open assistive feature</p>
+            </button>
+            <button class="pick-card feature-card quick-card" type="button" data-feature-key="quick-2">
+              <span class="app-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="4" />
+                </svg>
+              </span>
+              <h4 class="pick-title" data-feature-label="quick-2">Scene Description</h4>
+              <p class="pick-sub">Open assistive feature</p>
+            </button>
+            <button class="pick-card feature-card quick-card" type="button" data-feature-key="quick-3">
+              <span class="app-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </span>
+              <h4 class="pick-title" data-feature-label="quick-3">Screen Reader</h4>
+              <p class="pick-sub">Open assistive feature</p>
+            </button>
+            <button class="pick-card feature-card quick-card" type="button" data-feature-key="quick-4">
+              <span class="app-icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M8 13h8M8 17h6" />
+                </svg>
+              </span>
+              <h4 class="pick-title" data-feature-label="quick-4">Text Recognition</h4>
+              <p class="pick-sub">Open assistive feature</p>
+            </button>
+          </div>
+
+          <div class="app-card assistive-tools">
+            <div class="card-head">
+              <h3 class="card-title">Assistive tools</h3>
+              <p class="card-subtitle">Voice, scene, text &amp; more</p>
+            </div>
+
+            <div id="scene-workspace" class="scene-workspace" hidden>
+              <p class="app-label">Scene camera</p>
+              <div id="scene-live-block">
+                <div class="scene-video-wrap">
+                  <video id="scene-video" playsinline muted autoplay aria-label="Live camera preview"></video>
+                </div>
+                <button id="btn-capture-scene" class="app-button app-button-full" type="button">Capture Scene</button>
+              </div>
+              <div id="scene-result-block" class="scene-result-block" hidden>
+                <p class="app-label">Captured scene</p>
+                <img id="scene-captured-img" class="scene-captured-img" alt="Captured scene" />
+                <p id="scene-description-text" class="scene-description-text app-hint"></p>
+              </div>
+            </div>
+
+            <button id="btn-read-screen" class="app-button app-button-full" type="button">Screen Reader</button>
+            <button id="btn-stt" class="app-button app-button-full" type="button">Live Transcription</button>
+            <textarea
+              id="transcriptionBox"
+              class="app-input"
+              rows="3"
+              placeholder="Live transcription text will appear here (type to test emotion and summary)"
+            ></textarea>
+            <div id="emotionText" class="app-hint">Emotion: –</div>
+            <div id="summaryText" class="app-hint">Summary: –</div>
+
+            <label class="app-label" for="ocr-upload">Upload image for OCR</label>
+            <input id="ocr-upload" class="app-input" type="file" accept="image/*" />
+            <div id="ocr-preview-wrap" class="ocr-preview-wrap" hidden>
+              <img id="ocr-preview-img" class="ocr-preview-img" alt="Selected image preview" />
+            </div>
+            <p id="ocr-status" class="app-hint" aria-live="polite"></p>
+            <textarea
+              id="ocr-output"
+              class="app-input"
+              rows="4"
+              placeholder="Extracted text will appear here"
+              readonly
+            ></textarea>
+
+            <button id="btn-sound-alert" class="app-button app-button-full app-button-secondary" type="button">
+              Sound Alert Mode: OFF
+            </button>
+            <p id="voiceStatus" class="app-hint voice-status" aria-live="polite"></p>
+            <button id="btn-voice-action" class="app-button app-button-full" type="button">Start Voice Action</button>
+            <button id="btn-easy-mode" class="app-button app-button-full app-button-secondary" type="button">
+              Easy Mode: OFF
+            </button>
+          </div>
+
+        </section>
+
+        <!-- 6) CAREGIVER DASHBOARD -->
+        <section id="screen-caregiver-home" class="app-screen" aria-label="Caregiver dashboard">
+          <div class="screen-head">
+            <h2 class="screen-title">Care overview</h2>
+            <p class="screen-subtitle">User summary, activity and alerts</p>
+          </div>
+
+          <div class="grid grid-1">
+            <div class="app-card">
+              <div class="card-head">
+                <h3 class="card-title">Connection</h3>
+                <p class="card-subtitle">Link to a user by email</p>
+              </div>
+              <label class="app-label" for="caregiver-link-email">User Email</label>
+              <input id="caregiver-link-email" class="app-input" type="email" placeholder="Enter user email" />
+              <button id="btn-caregiver-link" class="app-button app-button-full" type="button">Link user</button>
+              <p id="caregiver-link-hint" class="app-hint">
+                Enter a registered user email. Sahayak links the account automatically.
+              </p>
+            </div>
+
+            <div class="app-card">
+              <div class="card-head">
+                <h3 class="card-title">User details</h3>
+              </div>
+              <div class="kv">
+                <div class="kv-row"><span class="kv-k">Linked user email</span><span id="cg-user-email" class="kv-v">–</span></div>
+                <div class="kv-row">
+                  <span class="kv-k">Disability</span><span id="cg-user-disability" class="kv-v">–</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="app-card">
+              <div class="card-head">
+                <h3 class="card-title">Recent activity</h3>
+              </div>
+              <ul id="cg-activity" class="activity-list">
+                <li class="activity-empty">No activity detected.</li>
+              </ul>
+            </div>
+
+            <div class="app-card">
+              <div class="card-head">
+                <h3 class="card-title">Alerts</h3>
+              </div>
+              <ul id="cg-alerts" class="activity-list">
+                <li class="activity-empty">No alerts.</li>
+              </ul>
+            </div>
+
+            <div class="app-card">
+              <div class="card-head">
+                <h3 class="card-title">Monitoring</h3>
+              </div>
+              <div class="kv">
+                <div class="kv-row"><span class="kv-k">Last activity</span><span id="cg-last-activity" class="kv-v">–</span></div>
+                <div class="kv-row"><span class="kv-k">Most used</span><span id="cg-most-used" class="kv-v">–</span></div>
+                <div class="kv-row"><span class="kv-k">Activity count</span><span id="cg-activity-count" class="kv-v">0</span></div>
+                <div class="kv-row"><span class="kv-k">Inactivity</span><span id="cg-inactivity-alert" class="kv-v">No alert</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Activity (bottom nav) -->
+        <section id="screen-activity" class="app-screen" aria-label="Activity">
+          <div class="screen-head">
+            <h2 class="screen-title">Activity</h2>
+            <p id="activity-subtitle" class="screen-subtitle">Recent feature usage</p>
+          </div>
+
+          <div class="app-card">
+            <ul id="activity-list" class="activity-list">
+              <li class="activity-empty">No activity yet.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 7) PROFILE -->
+        <section id="screen-profile" class="app-screen" aria-label="Profile">
+          <div class="screen-head">
+            <h2 class="screen-title">Profile</h2>
+            <p class="screen-subtitle">Your details</p>
+          </div>
+
+          <div class="grid grid-1">
+            <div class="app-card">
+              <div class="kv">
+                <div class="kv-row"><span class="kv-k">Name</span><span id="profile-name" class="kv-v">–</span></div>
+                <div class="kv-row"><span class="kv-k">Role</span><span id="profile-role" class="kv-v">–</span></div>
+                <div class="kv-row">
+                  <span class="kv-k">Disability</span><span id="profile-disability" class="kv-v">–</span>
+                </div>
+                <div class="kv-row"><span class="kv-k">User ID</span><span id="profile-uid" class="kv-v">–</span></div>
+              </div>
+            </div>
+
+            <button id="btn-logout" class="app-button app-button-full app-button-secondary" type="button">Logout</button>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Bottom navigation">
+        <button class="nav-item is-active" type="button" data-nav="home" aria-label="Home">
+          <span class="app-icon nav-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z" />
+            </svg>
+          </span>
+          <span class="nav-label">Home</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="activity" aria-label="Activity">
+          <span class="app-icon nav-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </span>
+          <span class="nav-label">Activity</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="profile" aria-label="Profile">
+          <span class="app-icon nav-icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.5" />
+              <path d="M5 20v-.8a5 5 0 0 1 10 0V20" />
+            </svg>
+          </span>
+          <span class="nav-label">Profile</span>
+        </button>
+      </nav>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
     </div>
 
-    <!-- Hearing prefs -->
-    <div class="pref-group" id="prefHearing" style="display:none;">
-      <div class="preference-section">
-        <div class="preference-section-title"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="#6E9468" fill="none" stroke-width="2"/></svg></span> Alert Style</div>
-        <div class="preference-chips">
-          <div class="preference-chip selected" onclick="toggleChip(this)">Visual Flash</div>
-          <div class="preference-chip" onclick="toggleChip(this)">Vibration</div>
-          <div class="preference-chip" onclick="toggleChip(this)">Both</div>
-        </div>
-      </div>
-      <div class="preference-section">
-        <div class="preference-section-title"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span> Caption Size</div>
-        <div class="preference-chips">
-          <div class="preference-chip" onclick="toggleChip(this)">Small</div>
-          <div class="preference-chip selected" onclick="toggleChip(this)">Medium</div>
-          <div class="preference-chip" onclick="toggleChip(this)">Large</div>
-        </div>
-      </div>
-    </div>
+    <!-- Firebase (loaded but app can run without config) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
 
-    <!-- Motor prefs -->
-    <div class="pref-group" id="prefMotor" style="display:none;">
-      <div class="preference-section">
-        <div class="preference-section-title"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="9" y1="3" x2="9" y2="21" stroke="#6E9468" stroke-width="2"/></svg></span> Button Size</div>
-        <div class="preference-chips">
-          <div class="preference-chip" onclick="toggleChip(this)">Standard</div>
-          <div class="preference-chip selected" onclick="toggleChip(this)">Large</div>
-          <div class="preference-chip" onclick="toggleChip(this)">Extra Large</div>
-        </div>
-      </div>
-      <div class="preference-section">
-        <div class="preference-section-title"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M19 10v2a7 7 0 01-14 0v-2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span> Voice Sensitivity</div>
-        <div class="preference-chips">
-          <div class="preference-chip" onclick="toggleChip(this)">Low</div>
-          <div class="preference-chip selected" onclick="toggleChip(this)">Medium</div>
-          <div class="preference-chip" onclick="toggleChip(this)">High</div>
-        </div>
-      </div>
-    </div>
-
-    <div style="margin-top:16px;"><button class="btn-primary" onclick="navigateTo('screen-caregiver')">Continue</button></div>
-  </section>
-
-  <!-- ======== SCREEN 6: CAREGIVER ======== -->
-  <section class="screen slide-right" id="screen-caregiver">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-preferences')"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="btn-skip" onclick="navigateTo('screen-emergency')">Skip</button>
-    </div>
-    <h2 class="screen-title">Add a<br>Caregiver</h2>
-    <p class="screen-subtitle">Optionally add someone who supports you.</p>
-    <div class="form-group"><label class="form-label" for="caregiverName">Caregiver Name</label><input class="form-input" type="text" id="caregiverName" placeholder="Enter their name"></div>
-    <div class="form-group"><label class="form-label" for="caregiverPhone">Phone Number</label><input class="form-input" type="tel" id="caregiverPhone" placeholder="+91 XXXXX XXXXX"></div>
-    <div class="form-group"><label class="form-label" for="caregiverEmail">Email</label><input class="form-input" type="email" id="caregiverEmail" placeholder="caregiver@email.com"></div>
-    <div class="form-group"><label class="form-label" for="caregiverRelation">Relationship</label><input class="form-input" type="text" id="caregiverRelation" placeholder="e.g. Parent, Nurse, Sibling"></div>
-    <h3 class="preference-section-title" style="margin-top:8px;"><span class="icon icon-sm"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span> Permissions</h3>
-    <div class="permission-list">
-      <div class="permission-item checked" onclick="togglePermission(this)"><div class="permission-checkbox">✓</div><span class="permission-text">Receive emergency alerts</span></div>
-      <div class="permission-item" onclick="togglePermission(this)"><div class="permission-checkbox"></div><span class="permission-text">Send assistance suggestions</span></div>
-      <div class="permission-item" onclick="togglePermission(this)"><div class="permission-checkbox"></div><span class="permission-text">View activity summaries</span></div>
-    </div>
-    <div style="margin-top:24px;"><button class="btn-primary" onclick="navigateTo('screen-emergency')">Continue</button></div>
-  </section>
-
-  <!-- ======== SCREEN 7: EMERGENCY CONTACTS ======== -->
-  <section class="screen slide-right" id="screen-emergency">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-caregiver')"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button class="btn-skip" onclick="navigateTo('screen-privacy')">Skip</button>
-    </div>
-    <h2 class="screen-title">Emergency<br>Contacts</h2>
-    <p class="screen-subtitle">Add trusted contacts who will be notified in an emergency.</p>
-    <div class="form-group"><label class="form-label" for="emergencyName">Contact Name</label><input class="form-input" type="text" id="emergencyName" placeholder="e.g. Mom, Dad"></div>
-    <div class="form-group"><label class="form-label" for="emergencyPhone">Phone Number</label><input class="form-input" type="tel" id="emergencyPhone" placeholder="+91 XXXXX XXXXX"></div>
-    <div class="form-group"><label class="form-label" for="emergencyRelation">Relationship</label><input class="form-input" type="text" id="emergencyRelation" placeholder="e.g. Mother, Brother, Friend"></div>
-    <button class="btn-outline" onclick="event.preventDefault()" style="margin-bottom:24px;">+ Add Another Contact</button>
-    <button class="btn-primary" onclick="navigateTo('screen-privacy')">Continue</button>
-  </section>
-
-  <!-- ======== SCREEN 8: PRIVACY ======== -->
-  <section class="screen slide-right" id="screen-privacy">
-    <div class="nav-header">
-      <button class="btn-back" onclick="navigateTo('screen-emergency')"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7" stroke="#2E2E2E" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <span></span>
-    </div>
-    <h2 class="screen-title">Privacy &<br>Permissions</h2>
-    <p class="screen-subtitle">Control how your data is used. You can change these anytime.</p>
-    <div class="consent-info"><p><strong>Your privacy matters.</strong> We only use your data to improve accessibility features.</p></div>
-    <div class="toggle-list">
-      <div class="toggle-item">
-        <div class="toggle-info">
-          <div class="toggle-title"><span class="icon icon-sm" style="margin-right:6px;vertical-align:middle;"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span>Usage Data</div>
-          <div class="toggle-desc">Anonymous data to improve features</div>
-        </div>
-        <div class="toggle-switch active" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
-      </div>
-      <div class="toggle-item">
-        <div class="toggle-info">
-          <div class="toggle-title"><span class="icon icon-sm" style="margin-right:6px;vertical-align:middle;"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Emergency Alerts</div>
-          <div class="toggle-desc">Share SOS with caregiver & contacts</div>
-        </div>
-        <div class="toggle-switch active" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
-      </div>
-      <div class="toggle-item">
-        <div class="toggle-info">
-          <div class="toggle-title"><span class="icon icon-sm" style="margin-right:6px;vertical-align:middle;"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3zM19 10v2a7 7 0 01-14 0v-2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span>Voice Processing</div>
-          <div class="toggle-desc">Enable voice commands & speech</div>
-        </div>
-        <div class="toggle-switch active" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
-      </div>
-      <div class="toggle-item">
-        <div class="toggle-info">
-          <div class="toggle-title"><span class="icon icon-sm" style="margin-right:6px;vertical-align:middle;"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" stroke="#6E9468" fill="none" stroke-width="2"/><circle cx="12" cy="13" r="4" stroke="#6E9468" fill="none" stroke-width="2"/></svg></span>Camera Access</div>
-          <div class="toggle-desc">Text reading & object detection</div>
-        </div>
-        <div class="toggle-switch" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div>
-      </div>
-    </div>
-    <button class="btn-primary" onclick="goToDashboard()">Complete Setup</button>
-  </section>
-
-  <!-- ======== DASHBOARD: VISUAL ======== -->
-  <section class="screen screen-dashboard slide-right" id="screen-dash-visual">
-    <div class="dashboard-header">
-      <div class="dashboard-user">
-        <div class="dashboard-avatar" id="dashAvatarVisual">S</div>
-        <div class="dashboard-greeting"><span class="greeting-text" id="greetingVisual">Good afternoon</span><br><span class="user-name" id="userNameVisual">User</span></div>
-      </div>
-      <div class="dashboard-notification"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#2E2E2E" fill="none" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="#2E2E2E" fill="none" stroke-width="2"/></svg><div class="notification-dot"></div></div>
-    </div>
-    <button class="sos-button"><svg class="icon icon-md" viewBox="0 0 24 24" style="margin-right:8px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#fff" fill="none" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> Emergency SOS</button>
-    <div class="section-header"><div class="section-title">Quick Actions</div><span class="section-link">See all</span></div>
-    <div class="quick-actions-grid">
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Voice Navigation</div><div class="action-desc">Navigate with voice</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="8" y1="21" x2="16" y2="21" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12" y2="21" stroke="#6E9468" stroke-width="2"/></svg></div>
-        <div class="action-title">Scene Description</div><div class="action-desc">Describe surroundings</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Screen Reader</div><div class="action-desc">Intent-aware reading</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Text Recognition</div><div class="action-desc">Read any text or object</div>
-      </div>
-    </div>
-    <div class="section-header"><div class="section-title">Features</div><span class="section-link">Explore</span></div>
-    <div class="feature-cards">
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="#6E9468" fill="none" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="#6E9468" fill="none" stroke-width="2"/></svg></div><div class="feature-text"><div class="feature-title">Navigation</div><div class="feature-desc">Audio-guided directions</div></div><span class="feature-arrow">→</span></div>
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="#6E9468" stroke-width="2"/></svg></div><div class="feature-text"><div class="feature-title">Daily Routine</div><div class="feature-desc">Voice-managed tasks</div></div><span class="feature-arrow">→</span></div>
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div><div class="feature-text"><div class="feature-title">Caregiver Connect</div><div class="feature-desc">Stay in touch with helpers</div></div><span class="feature-arrow">→</span></div>
-    </div>
-  </section>
-
-  <!-- ======== DASHBOARD: HEARING ======== -->
-  <section class="screen screen-dashboard slide-right" id="screen-dash-hearing">
-    <div class="dashboard-header">
-      <div class="dashboard-user">
-        <div class="dashboard-avatar" id="dashAvatarHearing">S</div>
-        <div class="dashboard-greeting"><span class="greeting-text" id="greetingHearing">Good afternoon</span><br><span class="user-name" id="userNameHearing">User</span></div>
-      </div>
-      <div class="dashboard-notification"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#2E2E2E" fill="none" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="#2E2E2E" fill="none" stroke-width="2"/></svg><div class="notification-dot"></div></div>
-    </div>
-    <button class="sos-button"><svg class="icon icon-md" viewBox="0 0 24 24" style="margin-right:8px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#fff" fill="none" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> Emergency SOS</button>
-    <div class="section-header"><div class="section-title">Quick Actions</div><span class="section-link">See all</span></div>
-    <div class="quick-actions-grid">
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Live Transcription</div><div class="action-desc">Speech to text live</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M8 14s1.5 2 4 2 4-2 4-2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><line x1="9" y1="9" x2="9.01" y2="9" stroke="#6E9468" stroke-width="3" stroke-linecap="round"/><line x1="15" y1="9" x2="15.01" y2="9" stroke="#6E9468" stroke-width="3" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Emotion Tags</div><div class="action-desc">Tagged transcription</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="#6E9468" fill="none" stroke-width="2"/></svg></div>
-        <div class="action-title">Sound Alerts</div><div class="action-desc">Important sound detection</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M14 2v6h6M16 13H8M16 17H8" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Summarizer</div><div class="action-desc">Conversation summary</div>
-      </div>
-    </div>
-    <div class="section-header"><div class="section-title">Features</div><span class="section-link">Explore</span></div>
-    <div class="feature-cards">
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke="#6E9468" stroke-width="2" stroke-linecap="round"/></svg></div><div class="feature-text"><div class="feature-title">Visual Alerts</div><div class="feature-desc">Icons, text labels & vibration</div></div><span class="feature-arrow">→</span></div>
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="#6E9468" fill="none" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="#6E9468" stroke-width="2"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" stroke="#6E9468" fill="none" stroke-width="2"/></svg></div><div class="feature-text"><div class="feature-title">Translation</div><div class="feature-desc">Multi-language captions</div></div><span class="feature-arrow">→</span></div>
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div><div class="feature-text"><div class="feature-title">Caregiver Connect</div><div class="feature-desc">Stay in touch with helpers</div></div><span class="feature-arrow">→</span></div>
-    </div>
-  </section>
-
-  <!-- ======== DASHBOARD: MOTOR ======== -->
-  <section class="screen screen-dashboard slide-right" id="screen-dash-motor">
-    <div class="dashboard-header">
-      <div class="dashboard-user">
-        <div class="dashboard-avatar" id="dashAvatarMotor">S</div>
-        <div class="dashboard-greeting"><span class="greeting-text" id="greetingMotor">Good afternoon</span><br><span class="user-name" id="userNameMotor">User</span></div>
-      </div>
-      <div class="dashboard-notification"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="#2E2E2E" fill="none" stroke-width="2"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke="#2E2E2E" fill="none" stroke-width="2"/></svg><div class="notification-dot"></div></div>
-    </div>
-    <button class="sos-button"><svg class="icon icon-md" viewBox="0 0 24 24" style="margin-right:8px"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="#fff" fill="none" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke="#fff" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12.01" y2="17" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> Emergency SOS</button>
-    <div class="section-header"><div class="section-title">Quick Actions</div><span class="section-link">See all</span></div>
-    <div class="quick-actions-grid">
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Voice Commands</div><div class="action-desc">Control by voice</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div>
-        <div class="action-title">Predictive Mode</div><div class="action-desc">Zero-input actions</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" stroke="#6E9468" fill="none" stroke-width="2" rx="1"/><rect x="14" y="3" width="7" height="7" stroke="#6E9468" fill="none" stroke-width="2" rx="1"/><rect x="3" y="14" width="7" height="7" stroke="#6E9468" fill="none" stroke-width="2" rx="1"/><rect x="14" y="14" width="7" height="7" stroke="#6E9468" fill="none" stroke-width="2" rx="1"/></svg></div>
-        <div class="action-title">Simplified UI</div><div class="action-desc">Auto-simplified layout</div>
-      </div>
-      <div class="quick-action-card">
-        <div class="action-icon"><svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linejoin="round"/></svg></div>
-        <div class="action-title">Compound Voice</div><div class="action-desc">Multi-step commands</div>
-      </div>
-    </div>
-    <div class="section-header"><div class="section-title">Features</div><span class="section-link">Explore</span></div>
-    <div class="feature-cards">
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke="#6E9468" fill="none" stroke-width="2"/></svg></div><div class="feature-text"><div class="feature-title">Quick Call</div><div class="feature-desc">Voice-activated calling</div></div><span class="feature-arrow">→</span></div>
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="#6E9468" fill="none" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="#6E9468" fill="none" stroke-width="2"/></svg></div><div class="feature-text"><div class="feature-title">Navigation</div><div class="feature-desc">Wheelchair-friendly routes</div></div><span class="feature-arrow">→</span></div>
-      <div class="feature-card"><div class="feature-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="#6E9468" fill="none" stroke-width="2"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/></svg></div><div class="feature-text"><div class="feature-title">Caregiver Connect</div><div class="feature-desc">Stay in touch with helpers</div></div><span class="feature-arrow">→</span></div>
-    </div>
-  </section>
-
-  <!-- Floating Mic -->
-  <button class="fab-mic" id="fabMic"><svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" stroke="#fff" fill="none" stroke-width="2"/><path d="M19 10v2a7 7 0 01-14 0v-2" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round"/></svg></button>
-
-  <!-- Bottom Nav -->
-  <nav class="bottom-nav" id="bottomNav">
-    <a class="nav-item active" id="navHome"><span class="nav-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#6E9468" fill="none" stroke-width="2" stroke-linecap="round"/><polyline points="9 22 9 12 15 12 15 22" stroke="#6E9468" fill="none" stroke-width="2"/></svg></span><span class="nav-label">Home</span></a>
-    <a class="nav-item" id="navTools"><span class="nav-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" stroke="#8A8A8A" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span><span class="nav-label">Tools</span></a>
-    <a class="nav-item" id="navInsights"><span class="nav-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke="#8A8A8A" fill="none" stroke-width="2" stroke-linecap="round"/></svg></span><span class="nav-label">Insights</span></a>
-    <a class="nav-item" id="navProfile"><span class="nav-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" stroke="#8A8A8A" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="4" stroke="#8A8A8A" fill="none" stroke-width="2"/></svg></span><span class="nav-label">Profile</span></a>
-  </nav>
-</div>
-<script src="app.js"></script>
-</body>
+    <script src="./app.js"></script>
+  </body>
 </html>
